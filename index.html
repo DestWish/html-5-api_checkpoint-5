@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Медиа и Canvas</title>
+<style>
+  canvas { border: 1px solid black; display: block; margin-bottom: 20px; }
+  .section { margin-bottom: 30px; }
+</style>
+</head>
+<body>
+
+<h2>Аудио</h2>
+<div class="section">
+  <audio id="audioPlayer" src="audio.mp3"></audio>
+  <button onclick="playAudio()">Play</button>
+  <button onclick="pauseAudio()">Pause</button>
+  <input type="range" id="audioVolume" min="0" max="1" step="0.1" value="1" onchange="changeVolume(this.value)">
+</div>
+
+<h2>Видео</h2>
+<div class="section">
+  <video id="videoPlayer" width="320" height="240" src="video.mp4"></video><br>
+  <button onclick="playVideo()">Play</button>
+  <button onclick="pauseVideo()">Pause</button>
+</div>
+
+<h2>Canvas Анимация</h2>
+<div class="section">
+  <canvas id="myCanvas" width="400" height="200"></canvas><br>
+  Скорость: <input type="range" id="speedControl" min="1" max="10" value="5">
+</div>
+
+<h2>Работа с изображениями</h2>
+<div class="section">
+  <input type="file" id="imgUpload" accept="image/*">
+  <canvas id="imgCanvas" width="400" height="300"></canvas><br>
+  Фильтр: 
+  <select id="filterSelect">
+    <option value="none">Нет</option>
+    <option value="grayscale(100%)">Черно-белый</option>
+    <option value="sepia(100%)">Сепия</option>
+    <option value="invert(100%)">Инверсия</option>
+  </select>
+  <button onclick="saveImage()">Сохранить изображение</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
